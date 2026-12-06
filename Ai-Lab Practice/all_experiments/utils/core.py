@@ -1,10 +1,8 @@
 """Graph-search algorithms shared by Labs 1-3: BFS, DFS, UCS, GBFS and A*.
-
 A graph is a dictionary ``{state: [(neighbour, cost), ...]}``. Every algorithm
 returns the same ``SearchResult`` so that results can be compared in one table.
 ``expanded`` counts the states whose neighbours were generated; the goal state
 itself is not expanded, so a start that equals the goal expands nothing.
- 
 graph = {
     "KUL": [("AMS", 10236.7), ("HKT", 837.0), ...],
     "AMS": [("KEF", 2295.0), ...],
@@ -12,7 +10,6 @@ graph = {
 }"""
 
 from __future__ import annotations
-
 from collections import deque
 from dataclasses import asdict, dataclass
 from heapq import heappop, heappush
@@ -51,6 +48,7 @@ def _path_cost(path: list, graph: dict) -> float:
     edges = {state: dict(neighbours) for state, neighbours in graph.items()}
     return sum(edges[a][b] for a, b in zip(path, path[1:]))
 
+
 """
 edges = {
     "KUL": {"AMS": 10236.7, "HKT": 837.0},
@@ -59,11 +57,15 @@ edges = {
 """
 
 
-def _result(found, parent, goal, graph, expanded, max_frontier, started) -> SearchResult:
+def _result(
+    found, parent, goal, graph, expanded, max_frontier, started
+) -> SearchResult:
     path = _build_path(parent, goal) if found else []
     cost = _path_cost(path, graph) if found else inf
     runtime_ms = (perf_counter() - started) * 1000
-    return SearchResult(found, path, len(path) - 1, cost, expanded, max_frontier, runtime_ms)
+    return SearchResult(
+        found, path, len(path) - 1, cost, expanded, max_frontier, runtime_ms
+    )
 
 
 def bfs(graph: dict, start, goal) -> SearchResult:
@@ -96,7 +98,6 @@ def dfs(graph: dict, start, goal) -> SearchResult:
         if state == goal:
             return _result(True, parent, goal, graph, expanded, max_frontier, started)
         expanded += 1
-        # Pushed in reverse so that the first listed neighbour is popped first.
         for neighbour, _ in reversed(graph.get(state, ())):
             if neighbour not in parent:
                 parent[neighbour] = state
@@ -105,7 +106,9 @@ def dfs(graph: dict, start, goal) -> SearchResult:
     return _result(False, parent, goal, graph, expanded, max_frontier, started)
 
 
-def best_first(graph: dict, start, goal, heuristic=None, mode: str = "ucs") -> SearchResult:
+def best_first(
+    graph: dict, start, goal, heuristic=None, mode: str = "ucs"
+) -> SearchResult:
     """One loop for UCS (priority g), GBFS (priority h) and A* (priority g + h)."""
     if mode not in ("ucs", "gbfs", "astar"):
         raise ValueError("mode must be 'ucs', 'gbfs' or 'astar'")
@@ -122,7 +125,7 @@ def best_first(graph: dict, start, goal, heuristic=None, mode: str = "ucs") -> S
         return g + h(state)
 
     started = perf_counter()
-    counter = 0                                  # tie-breaker so states are never compared
+    counter = 0
     frontier = [(priority(start, 0.0), counter, start, 0.0)]
     best_g = {start: 0.0}
     parent = {start: None}
@@ -131,9 +134,11 @@ def best_first(graph: dict, start, goal, heuristic=None, mode: str = "ucs") -> S
     while frontier:
         _, _, state, g = heappop(frontier)
         if state in expanded_states:
-            continue                             # an older, costlier entry for this state
+            continue
         if state == goal:
-            return _result(True, parent, goal, graph, len(expanded_states), max_frontier, started)
+            return _result(
+                True, parent, goal, graph, len(expanded_states), max_frontier, started
+            )
         expanded_states.add(state)
         for neighbour, cost in graph.get(state, ()):
             new_g = g + cost
@@ -141,9 +146,13 @@ def best_first(graph: dict, start, goal, heuristic=None, mode: str = "ucs") -> S
                 best_g[neighbour] = new_g
                 parent[neighbour] = state
                 counter += 1
-                heappush(frontier, (priority(neighbour, new_g), counter, neighbour, new_g))
+                heappush(
+                    frontier, (priority(neighbour, new_g), counter, neighbour, new_g)
+                )
         max_frontier = max(max_frontier, len(frontier))
-    return _result(False, parent, goal, graph, len(expanded_states), max_frontier, started)
+    return _result(
+        False, parent, goal, graph, len(expanded_states), max_frontier, started
+    )
 
 
 def ucs(graph: dict, start, goal) -> SearchResult:

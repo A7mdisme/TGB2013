@@ -11,6 +11,15 @@ from .openflights import haversine_km, load_openflights, route_is_valid
 from .plotting import plot_route_paths
 
 __all__ = [
-    "SearchResult", "astar", "best_first", "bfs", "dfs", "gbfs", "ucs",
-    "haversine_km", "load_openflights", "route_is_valid", "plot_route_paths",
+    "SearchResult",
+    "astar",
+    "best_first",
+    "bfs",
+    "dfs",
+    "gbfs",
+    "ucs",
+    "haversine_km",
+    "load_openflights",
+    "route_is_valid",
+    "plot_route_paths",
 ]
