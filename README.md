@@ -1,73 +1,39 @@
-# Lab 1: Search Foundations on an Airline Network
+# Artificial Intelligence Labs and Assignments
 
-This package arranges the supplied files into the structure expected by the lab.
-The algorithm and lab source files are unchanged. The supplied requirnments.txt
-has been copied as requirements.txt. Sample results from a verified run are included.
+**Student:** Ahmed Mohammed Mahmoud AbuAlrub  
+**Student ID:** 25005930  
+**Group:** 2
 
-## Windows setup (Command Prompt)
+This repository contains eight Artificial Intelligence laboratory exercises, supporting datasets, generated results, and assignment reports.
 
-Extract the archive. Open the AI folder in VS Code. Open a Command Prompt terminal
-in that folder, then run:
+The practical work explores graph search, heuristic reasoning, fuzzy logic, sensor-based classification, optical character recognition, sentiment analysis, and genetic algorithms. Each lab connects an AI concept with a practical problem and evaluates its behaviour using appropriate measurements, comparisons, and visualisations.
 
-```bat
-py -3 -m venv .venv
-.venv\Scripts\activate.bat
-python -m pip install numpy pandas matplotlib pytest
-python -m pytest all_experiments\utils -q
-python all_experiments\lab01_search_foundations.py
-```
+## Laboratory Overview
 
-Python 3.10 or newer is required by the type annotations. In VS Code, select the
-.venv interpreter with Python: Select Interpreter. Jupyter is not required.
-The full supplied requirements.txt also contains dependencies for other work;
-the four packages above are sufficient for this lab and its tests.
+| Lab | Topic | Main Activities |
+|---|---|---|
+| 1 | Search Foundations | Apply Breadth-First Search, Depth-First Search, and Uniform-Cost Search to an airline network. Compare routes, distances, and search effort. |
+| 2 | Informed Search | Compare Greedy Best-First Search, A*, and Weighted A*. Examine heuristic admissibility and the balance between search effort and route quality. |
+| 3 | Search Engineering | Organise reusable search utilities, run automated tests, use a command-line route-search tool, and benchmark algorithms across multiple queries. |
+| 4 | Fuzzy Logic and Prediction | Explore fuzzy membership functions, rule-based inference, and prediction. Examine model outputs and evaluation results. |
+| 5 | Robotics and Sensor Control | Use wall-following robot sensor data to investigate classification, feature selection, decision rules, and robustness to noise. |
+| 6 | Handwriting OCR | Evaluate optical character recognition on handwritten medicine names. Compare raw and preprocessed images using exact-match accuracy, edit distance, character error rate, and blank predictions. |
+| 7 | Airline Sentiment Analysis | Preprocess airline tweets, build sentiment-classification models, and analyse performance across sentiment classes and airlines. |
+| 8 | Genetic Algorithms | Use evolutionary optimisation to fit a medical-cost regression model. Compare repeated runs, population sizes, and an ordinary least-squares baseline. |
 
-## Folder layout
+## Assignments
 
-- all_datasets/: the two airport and route CSV files
-- all_experiments/lab01_search_foundations.py: the lab to run
-- all_experiments/utils/: helper code, search queries and tests
-- results/lab01/: metrics.csv and route_comparison.png
+The `Assignment/` folder contains reports and supporting material covering:
 
-Do not put all Python files into one folder: the script imports the utils package.
+- Search algorithms and heuristic reasoning.
+- Handwriting OCR evaluation and error analysis.
+- Logical reasoning, semantic networks, and NLP.
+- Genetic algorithms for delivery-route optimisation.
 
-## Understanding the six questions
+## Repository Structure
 
-1. Load and clean the graph: airports are nodes and directed routes are edges.
-   Cleaned data: 6,464 airports and 37,337 unique valid directed routes.
-2. Assign each edge a great-circle distance in kilometres with the Haversine formula.
-   These are geographic distances, not fares or actual flown distances.
-3. Run BFS, DFS and UCS for KUL to KEF, SIN to EZE, and NRT to CPT.
-4. Validate that every path uses existing routes and that its edge costs sum correctly.
-5. Compare hops, distance, search effort and the effect of neighbour order on DFS.
-6. Save the metrics table and the route comparison figure.
-
-## Algorithms
-
-- BFS (breadth-first search) uses a queue to explore shallow levels first.
-  It minimizes flight legs, not distance.
-- DFS (depth-first search) uses a stack and explores deeply.
-  It does not guarantee fewest legs or shortest distance; neighbour order matters.
-- UCS (uniform-cost search) uses a priority queue ordered by accumulated cost.
-  It minimizes total distance for this graph's non-negative edge costs.
-
-A hop means one flight leg; intermediate stops equal hops minus one for these routes.
-Expanded counts states whose neighbours were generated. Max frontier measures
-peak queued search entries, not memory in bytes. Runtime varies between runs and
-includes result construction; small single-run differences are not decisive.
-The figure uses longitude/latitude axes and is not a geographic map projection.
-
-## Verified sample results
-
-| Query | BFS legs / km | DFS legs / km | UCS legs / km |
-| --- | --- | --- | --- |
-| KUL to KEF | 2 / 12,274 | 23 / 41,768 | 4 / 11,461 |
-| SIN to EZE | 2 / 21,976 | 39 / 65,214 | 3 / 17,817 |
-| NRT to CPT | 2 / 19,006 | 64 / 91,541 | 3 / 14,813 |
-
-All eight supplied tests passed. All nine computed paths passed the lab's checks.
-Rerunning overwrites the sample result files. Routes describe the supplied dataset,
-not current flight availability.
-
-No separate assignment brief or marking rubric was supplied. Check your instructor's
-requirements before deciding what to submit; this guide does not establish them.
+- `all_experiments/` — Python lab scripts and shared utilities.
+- `all_datasets/` — Datasets used by the practical exercises.
+- `results/` — Saved metrics, predictions, tables, and figures.
+- `Assignment/` — Assignment reports, code, diagrams, and evidence.
+- `requirements.txt` — Python dependencies.
